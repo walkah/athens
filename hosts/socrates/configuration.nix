@@ -5,13 +5,14 @@
     ./networking.nix # generated at runtime by nixos-infect
     ../../nix/modules/base/nixos.nix
 
+    ../../apps/gotosocial/nginx.nix
+
     ../../nix/modules/akkoma
     ../../nix/modules/akkoma/nginx.nix
     ../../nix/modules/coredns
     ../../nix/modules/code-server/nginx.nix
     ../../nix/modules/drone/nginx.nix
     ../../nix/modules/gitea/nginx.nix
-    ../../nix/modules/gotosocial/nginx.nix
     ../../nix/modules/home-assistant/nginx.nix
     ../../nix/modules/ipfs/gateway.nix
     ../../nix/modules/matrix/nginx.nix
