@@ -10,6 +10,10 @@ terraform {
       source  = "digitalocean/digitalocean"
       version = "~> 2.0"
     }
+    tailscale = {
+      source  = "tailscale/tailscale"
+      version = "~> 0.30.0"
+    }
   }
 }
 
@@ -18,4 +22,10 @@ provider "cloudflare" {
 }
 provider "digitalocean" {
   token = var.do_token
+}
+
+provider "tailscale" {
+  oauth_client_id     = var.tailscale_client_id
+  oauth_client_secret = var.tailscale_client_secret
+  tailnet             = "walkah.net"
 }
