@@ -5,6 +5,7 @@ _:
     taps = [
       "homebrew/cask"
       "homebrew/services"
+      "walkah/tap"
     ];
 
     brews = [
@@ -14,6 +15,7 @@ _:
       "coreutils"
       "mas"
       "mosh"
+      "walkah/tap/caddy"
     ];
 
     casks = [
