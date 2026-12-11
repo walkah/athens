@@ -1,0 +1,11 @@
+{
+  email walkah@walkah.net
+}
+
+jellyfin.walkah.media {
+  tls {
+    dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+  }
+
+  reverse_proxy host.docker.internal:8096
+}

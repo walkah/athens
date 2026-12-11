@@ -22,6 +22,7 @@ _:
       "font-jetbrains-mono"
       "font-jetbrains-mono-nerd-font"
       "gpg-suite"
+      "jellyfin"
       "plex-media-server"
       "stats"
       "synology-drive"
