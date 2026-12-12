@@ -9,6 +9,7 @@ services:
       GTS_DB_ADDRESS: /gotosocial/storage/sqlite.db
       GTS_LETSENCRYPT_ENABLED: "false"
       GTS_WAZERO_COMPILATION_CACHE: /gotosocial/.cache
+      GTS_TRUSTED_PROXIES: "172.16.0.0/12,127.0.0.1/32,::1"
       TZ: America/Toronto
     ports:
       - "8088:8080"
