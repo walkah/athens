@@ -1,0 +1,13 @@
+services:
+  watchstate:
+    image: ghcr.io/arabcoders/watchstate:latest
+    # To change the user/group id associated with the tool change the following line.
+    user: "${UID:-501}:${UID:-501}"
+    container_name: watchstate
+    restart: unless-stopped
+    ports:
+      - "8888:8080" # The port which the watchstate will listen on.
+    volumes:
+        - watchstate_data:/config
+volumes:
+  watchstate_data:

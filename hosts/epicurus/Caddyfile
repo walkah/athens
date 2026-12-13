@@ -1,11 +1,12 @@
 {
         email walkah@walkah.net
+        acme_dns cloudflare {file./Users/walkah/.secrets/cloudflare_key}
 }
 
 jellyfin.walkah.media {
-        tls {
-                dns cloudflare {file./Users/walkah/.secrets/cloudflare_key}
-        }
-
         reverse_proxy localhost:8096
+}
+
+watchstate.walkah.media {
+        reverse_proxy localhost:8888
 }
