@@ -5,9 +5,23 @@ services:
     restart: unless-stopped
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     env_file: .env
-    ports:
-      - "4000:4000"
+    environment:
+      STORE_MODEL_IN_DB: "True"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    labels:
+      - traefik.http.routers.litellm.rule=Host(`litellm.walkah.ai`)
+      - traefik.http.routers.litellm.tls=true
+      - traefik.http.routers.litellm.tls.certresolver=letsencrypt
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health/readiness"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - litellm_net
     volumes:
-      - ./config.yaml:/app/config.yaml:ro
+      - /etc/litellm/config.yaml:/app/config.yaml:ro
 networks:
-  - litellm_net
+  litellm_net:
+    name: litellm_net

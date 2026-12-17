@@ -4,6 +4,15 @@
     postgresql = {
       enable = true;
       package = pkgs.postgresql_18;
+      enableTCPIP = true;
+      authentication = ''
+        # type  database  user     address                  method
+        #
+        # Allow docker containers
+        host    all       all       172.16.0.0/12           scram-sha-256
+        # Allow anything on my tailnet 
+        host    all       all       100.64.0.0/10           scram-sha-256
+      '';
     };
 
     postgresqlBackup = {

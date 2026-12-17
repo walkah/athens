@@ -1,0 +1,2 @@
+litellm_settings:
+  drop_params: True

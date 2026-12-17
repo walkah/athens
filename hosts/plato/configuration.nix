@@ -14,6 +14,8 @@ in
     ./hardware-configuration.nix
     ../../nix/modules/base/nixos.nix
 
+    ../../apps/litellm
+
     ../../nix/modules/coredns
     ../../nix/modules/drone
     ../../nix/modules/drone/runner-docker.nix
