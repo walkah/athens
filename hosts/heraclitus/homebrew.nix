@@ -17,6 +17,15 @@ _:
         name = "dracula/install";
         trusted = true;
       }
+      {
+        name = "tangled/tap";
+        trusted = true;
+        clone_target = "https://tangled.org/tangled.org/homebrew-tap";
+      }
+      {
+        name = "walkah/tap";
+        trusted = true;
+      }
     ];
 
     brews = [
@@ -32,6 +41,7 @@ _:
       "gcc"
       "gh"
       "helm"
+      "hermes-agent"
       "kubo"
       "kind"
       "kubernetes-cli"
@@ -40,11 +50,13 @@ _:
       "mas"
       "mr"
       "ollama"
+      "opencode"
       "opentofu"
       "podman"
       "podman-compose"
       "r"
       "ripgrep"
+      "tangled/tap/tangled"
       "tea"
       "terminal-notifier"
       "watchman"
@@ -54,16 +66,15 @@ _:
       "1password"
       "1password-cli"
       "android-studio"
-      "balenaetcher"
       "brave-browser"
       "bunch"
       "calibre"
-      "claude"
       "cleanmymac"
       "discord"
       "docker-desktop"
       "dracula-xcode"
       "element"
+      "etcher"
       "fantastical"
       "figma"
       "firefox@developer-edition"
@@ -73,6 +84,7 @@ _:
       "google-chrome"
       "gpg-suite"
       "hazel"
+      "hermes-desktop"
       "logi-options+"
       "logitech-camera-settings"
       "microsoft-edge"
@@ -82,6 +94,7 @@ _:
       "plexamp"
       "podman-desktop"
       "raycast"
+      "rex-app"
       "rstudio"
       "signal"
       "slack"
