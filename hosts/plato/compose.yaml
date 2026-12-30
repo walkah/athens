@@ -1,5 +1,6 @@
 include:
   - ../../apps/gotosocial/compose.yaml
   - ../../apps/litellm/compose.yaml
+  - ../../apps/matrix/compose.yaml
   - ../../apps/navidrome/compose.yaml
 

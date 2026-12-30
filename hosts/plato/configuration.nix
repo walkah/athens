@@ -15,13 +15,13 @@ in
     ../../nix/modules/base/nixos.nix
 
     ../../apps/litellm
+    ../../apps/matrix
 
     ../../nix/modules/coredns
     ../../nix/modules/drone
     ../../nix/modules/drone/runner-docker.nix
     ../../nix/modules/gitea
     # ../../nix/modules/k3s/server.nix
-    ../../nix/modules/matrix
     ../../nix/modules/minecraft
     ../../nix/modules/postgresql
     ../../nix/modules/sops

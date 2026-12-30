@@ -1,0 +1,21 @@
+services:
+  synapse:
+    image: matrixdotorg/synapse:latest
+    container_name: synapse
+    user: 1000:1000
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SYNAPSE_CONFIG_PATH: /etc/matrix-synapse/homeserver.yaml
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "8008:8008"
+    volumes:
+      - /etc/matrix-synapse/homeserver.yaml:/etc/matrix-synapse/homeserver.yaml:ro
+      - /var/lib/matrix-synapse:/data
+    networks:
+      - matrix_net
+networks:
+  matrix_net:
+    name: matrix_net

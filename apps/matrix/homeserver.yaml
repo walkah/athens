@@ -1,0 +1,48 @@
+# Matrix Synapse configuration for walkah.chat.
+#
+# The database connection is supplied at runtime by compose.yaml via the
+# SYNAPSE_CONFIG environment variable, so credentials live in .env rather than
+# being committed here.
+
+server_name: "walkah.chat"
+public_baseurl: "https://matrix.walkah.chat/"
+
+database:
+  name: psycopg2
+  args:
+    user: matrix
+    database: matrix
+    host: host.docker.internal
+    port: 5432
+    cp_min: 5
+    cp_max: 10
+
+# Expose Prometheus metrics at /_synapse/metrics.
+enable_metrics: true
+
+# Disable self registration; create users via an admin registration token.
+enable_registration: false
+
+# Serve client and federation on 8008 behind the socrates reverse proxy
+# (matrix.walkah.chat -> 100.111.208.75:8008). TLS terminates at the proxy.
+listeners:
+  - port: 8008
+    type: http
+    tls: false
+    x_forwarded: true
+    bind_addresses:
+      - "0.0.0.0"
+    resources:
+      - names:
+          - client
+          - federation
+        compress: false
+
+media_store_path: /data/media_store
+        
+# Don't report anonymous usage statistics to the Matrix.org foundation.
+report_stats: false
+
+signing_key_path: /data/homeserver.signing.key
+
+log_level: "INFO"
