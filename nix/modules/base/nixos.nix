@@ -13,6 +13,7 @@
 
   environment.systemPackages = with pkgs; [
     btop
+    dix
     htop
     inetutils
     vim
